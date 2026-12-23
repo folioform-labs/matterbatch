@@ -1,6 +1,9 @@
 name: Publish release as Folioform Labs
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-brand.yml']
 permissions:
   contents: write
 jobs:
