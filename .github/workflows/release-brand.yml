@@ -1,0 +1,28 @@
+name: Publish release as Folioform Labs
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build free edition zip
+        run: |
+          mkdir -p out/matterbatch-v0.3.2
+          git archive HEAD | tar -x -C out/matterbatch-v0.3.2
+          rm -rf out/matterbatch-v0.3.2/.github/workflows
+          (cd out && zip -qr matterbatch-free-v0.3.2.zip matterbatch-v0.3.2)
+          (cd out && sha256sum matterbatch-free-v0.3.2.zip)
+      - name: Replace release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete v0.3.2 --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag || true
+          gh release create v0.3.2 out/matterbatch-free-v0.3.2.zip \
+            --repo "$GITHUB_REPOSITORY" --target main \
+            --title "MatterBatch v0.3.2 (free edition)" \
+            --notes "Free edition of MatterBatch. Download the zip, unzip it, and run \`node bin/matterbatch.js ui --root ./demo-vault\` (Node.js 18+).
+
+          Product page: https://folioform-labs.github.io/matterbatch/"
