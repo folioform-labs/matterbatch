@@ -11,21 +11,33 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build free edition zip
+      - name: Build free edition zip (buyer files only)
         run: |
-          mkdir -p out/matterbatch-v0.3.2
-          git archive HEAD | tar -x -C out/matterbatch-v0.3.2
-          rm -rf out/matterbatch-v0.3.2/.github/workflows
-          (cd out && zip -qr matterbatch-free-v0.3.2.zip matterbatch-v0.3.2)
-          (cd out && sha256sum matterbatch-free-v0.3.2.zip)
+          set -euo pipefail
+          VERSION="$(node -p "require('./package.json').version")"
+          NAME="matterbatch-v${VERSION}"
+          mkdir -p "out/${NAME}"
+          # Only the files a buyer needs to run MatterBatch.
+          for item in bin src ui docs demo-vault LICENSE README.md package.json; do
+            cp -R "$item" "out/${NAME}/"
+          done
+          # Tests, fixtures, GitHub config and preview images stay in the repository only.
+          for bad in test test-fixtures .github .gitignore assets; do
+            if [ -e "out/${NAME}/${bad}" ]; then echo "Unexpected file in package: ${bad}"; exit 1; fi
+          done
+          (cd out && zip -qr -X "matterbatch-free-v${VERSION}.zip" "${NAME}")
+          (cd out && sha256sum "matterbatch-free-v${VERSION}.zip")
+          unzip -l "out/matterbatch-free-v${VERSION}.zip"
+          echo "VERSION=${VERSION}" >> "$GITHUB_ENV"
       - name: Replace release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete v0.3.2 --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag || true
-          gh release create v0.3.2 out/matterbatch-free-v0.3.2.zip \
+          ZIP="out/matterbatch-free-v${VERSION}.zip"
+          gh release delete "v${VERSION}" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag || true
+          gh release create "v${VERSION}" "$ZIP" \
             --repo "$GITHUB_REPOSITORY" --target main \
-            --title "MatterBatch v0.3.2 (free edition)" \
-            --notes "Free edition of MatterBatch. Download the zip, unzip it, and run \`node bin/matterbatch.js ui --root ./demo-vault\` (Node.js 18+).
+            --title "MatterBatch v${VERSION} (free edition)" \
+            --notes "Free edition of MatterBatch. Download the zip, unzip it, and run \`node bin/matterbatch.js serve --root ./demo-vault\` (Node.js 18+).
 
           Product page: https://folioform-labs.github.io/matterbatch/"

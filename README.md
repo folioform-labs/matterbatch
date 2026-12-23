@@ -78,3 +78,5 @@ MatterBatch is **source-available, not open source**. You may read the code and 
 ```bash
 npm test    # runs the Node.js test suite (includes paywall and Polar license tests against a local mock server)
 ```
+
+The test suite and test data are kept in this repository only; the release zip contains just the files needed to run MatterBatch.
