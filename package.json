@@ -1,0 +1,30 @@
+{
+  "name": "matterbatch",
+  "version": "0.3.2",
+  "description": "Batch edit YAML frontmatter across Markdown vaults and content sites (Obsidian, Hugo, Astro, Jekyll).",
+  "type": "module",
+  "bin": {
+    "matterbatch": "./bin/matterbatch.js"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "start": "node bin/matterbatch.js serve --root ./test-fixtures/sample-vault",
+    "demo": "node bin/matterbatch.js scan --root ./test-fixtures/sample-vault"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "frontmatter",
+    "yaml",
+    "markdown",
+    "obsidian",
+    "hugo",
+    "astro",
+    "batch"
+  ],
+  "license": "SEE LICENSE IN LICENSE",
+  "private": true,
+  "author": "Folioform Labs",
+  "homepage": "https://folioform-labs.github.io/matterbatch/"
+}

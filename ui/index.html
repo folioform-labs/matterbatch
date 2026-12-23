@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MatterBatch — Frontmatter Batch Editor</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand">
+        <h1>MatterBatch</h1>
+        <p>Batch-edit YAML frontmatter across Obsidian vaults, Hugo, Astro, and Jekyll content folders. Dry-run first. Apply with backups.</p>
+      </div>
+      <div class="header-right">
+        <div class="badge edition" id="editionBadge">Checking license…</div>
+        <div class="badge" id="rootBadge">Connecting…</div>
+      </div>
+    </header>
+
+    <div class="stats" id="stats">
+      <div class="stat"><div class="n" id="statFiles">—</div><div class="l">Markdown files</div></div>
+      <div class="stat"><div class="n" id="statKeys">—</div><div class="l">Unique keys</div></div>
+      <div class="stat"><div class="n" id="statMissing">—</div><div class="l">Missing frontmatter</div></div>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Operation</h2>
+        <label for="opType">Action</label>
+        <select id="opType">
+          <option value="set">Set key (overwrite)</option>
+          <option value="add_if_missing">Add key if missing</option>
+          <option value="rename">Rename key</option>
+          <option value="remove">Remove key</option>
+        </select>
+
+        <div id="fieldsSet">
+          <label for="key">Key</label>
+          <input id="key" type="text" placeholder="status" list="keyList" />
+          <label for="value">Value</label>
+          <input id="value" type="text" placeholder='published  or  ["inbox","work"]' />
+        </div>
+
+        <div id="fieldsRename" hidden>
+          <div class="row">
+            <div>
+              <label for="fromKey">From</label>
+              <input id="fromKey" type="text" placeholder="tags" list="keyList" />
+            </div>
+            <div>
+              <label for="toKey">To</label>
+              <input id="toKey" type="text" placeholder="keywords" />
+            </div>
+          </div>
+        </div>
+
+        <datalist id="keyList"></datalist>
+
+        <div class="actions">
+          <button class="primary" id="btnPreview">Preview dry-run</button>
+          <button class="danger" id="btnApply" disabled>Apply with backup</button>
+          <button class="secondary" id="btnRescan">Rescan</button>
+        </div>
+
+        <div id="notice" class="notice" hidden></div>
+
+        <div class="license-box" id="licenseBox">
+          <h2>License</h2>
+          <div id="licenseState" class="muted">Checking…</div>
+          <div class="license-row" id="licenseForm">
+            <input id="licenseKey" type="text" placeholder="Polar license key (paste)" spellcheck="false" autocomplete="off" />
+            <button class="secondary" id="btnActivate">Activate</button>
+          </div>
+          <button class="linkbtn" id="btnDeactivate" hidden>Remove license from this computer</button>
+        </div>
+
+        <div class="recipes" id="recipesBox">
+          <h2 style="margin-top:18px">Saved recipes <span class="pro-tag">Pro</span></h2>
+          <div id="recipesLocked" class="muted">Saved recipes are a Pro feature. Activate a license to save and reuse operations.</div>
+          <div id="recipesPanel" hidden>
+            <div class="license-row">
+              <input id="recipeName" type="text" placeholder="Recipe name" />
+              <button class="secondary" id="btnRecipeSave">Save current operation</button>
+            </div>
+            <div id="recipeList" class="recipe-list"><div class="muted">No saved recipes yet.</div></div>
+          </div>
+        </div>
+
+        <h2 style="margin-top:18px">Keys in vault</h2>
+        <div class="keys" id="keyChips"></div>
+      </section>
+
+      <section class="card">
+        <h2>Dry-run results</h2>
+        <div id="summary" class="muted" style="margin-bottom:10px">Run a preview to see what would change.</div>
+        <div id="results">
+          <div class="empty">No preview yet.</div>
+        </div>
+      </section>
+    </div>
+
+    <p class="footer" id="footerText">Free edition: unlimited scan and dry-run preview, and apply to up to 3 files per run. MatterBatch Pro unlocks unlimited apply and saved recipes — early bird US$12, later US$29.</p>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

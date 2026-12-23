@@ -1,0 +1,52 @@
+MatterBatch License
+Copyright (c) 2026 Folioform Labs. All rights reserved.
+
+MatterBatch is source-available software. It is not open-source software.
+
+1. Free edition — permission to use.
+   Folioform Labs grants you a personal, non-exclusive, non-transferable,
+   royalty-free license to download, install and use the Free edition of
+   MatterBatch on computers you own or control, for your own personal or
+   internal business purposes, subject to the built-in Free edition limits.
+
+2. Viewing the source code.
+   You may view the source code in this repository and run the included tests
+   to verify how MatterBatch works. You may modify copies for your own private
+   use only.
+
+3. Restrictions.
+   Unless you have prior written permission from Folioform Labs, you may not:
+   a. sell, rent, lease, sublicense or otherwise commercially exploit
+      MatterBatch or any modified version of it;
+   b. redistribute, republish, mirror or publicly share MatterBatch or any
+      modified version of it, in source or compiled form;
+   c. publish modified builds of MatterBatch as a competing product;
+   d. remove or alter copyright, license or attribution notices;
+   e. circumvent, disable or tamper with the Free edition limits or the
+      Pro license checks.
+
+4. Pro edition.
+   A MatterBatch Pro license key grants the additional rights described in the
+   Terms of Use at https://folioform-labs.github.io/terms/. License keys are
+   personal and may not be shared or resold.
+
+5. Contributions.
+   Bug reports and suggestions are welcome. Please do not submit code changes
+   unless Folioform Labs has asked for them; any contribution that is accepted
+   may be used by Folioform Labs under this license.
+
+6. Ownership.
+   Folioform Labs retains all rights in the software that are not expressly
+   granted here. Your Markdown files and vaults remain yours.
+   "Obsidian", "Hugo", "Astro", "Jekyll" and "Polar" are trademarks of their
+   respective owners; MatterBatch is not affiliated with or endorsed by them.
+
+7. No warranty.
+   MATTERBATCH IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. ALWAYS KEEP BACKUPS.
+   TO THE MAXIMUM EXTENT PERMITTED BY LAW, FOLIOFORM LABS IS NOT LIABLE FOR ANY
+   DATA LOSS, DOWNTIME OR OTHER DAMAGES ARISING FROM THE USE OF THE SOFTWARE.
+
+Mandatory consumer rights under the laws of your country of residence are not
+limited by this license.
